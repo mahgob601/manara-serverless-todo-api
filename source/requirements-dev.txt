@@ -1,0 +1,4 @@
+aws-lambda-powertools[tracer]>=3.0
+boto3
+moto[dynamodb]>=5.0
+pytest

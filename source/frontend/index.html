@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Serverless To-Do</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✓</span>
+      <span>Serverless To-Do</span>
+    </div>
+    <div class="session" id="session" hidden>
+      <span class="who" id="who"></span>
+      <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Signed-out view -->
+    <section class="card hero" id="signedOut" hidden>
+      <h1>Your tasks, on AWS serverless.</h1>
+      <p>
+        CloudFront → API Gateway → Lambda → DynamoDB, secured with Cognito and AWS WAF.
+        Sign in or create an account to get started.
+      </p>
+      <button class="btn primary" id="loginBtn" type="button">Sign in / Sign up</button>
+    </section>
+
+    <!-- Signed-in view -->
+    <section id="signedIn" hidden>
+      <form class="card add" id="addForm" autocomplete="off">
+        <input id="title" name="title" maxlength="200" placeholder="What needs doing?" required />
+        <div class="row">
+          <select id="priority" name="priority" aria-label="Priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM" selected>Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+          <input id="dueDate" name="dueDate" type="date" aria-label="Due date" />
+          <button class="btn primary" type="submit">Add</button>
+        </div>
+        <textarea id="description" name="description" maxlength="2000" rows="2" placeholder="Notes (optional)"></textarea>
+      </form>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="" type="button">All</button>
+          <button class="tab" data-filter="OPEN" type="button">Open</button>
+          <button class="tab" data-filter="DONE" type="button">Done</button>
+        </div>
+        <button class="btn ghost" id="refreshBtn" type="button" title="Reload from the API">↻ Refresh</button>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty" hidden>Nothing here yet.</p>
+      <button class="btn ghost more" id="moreBtn" type="button" hidden>Load more</button>
+    </section>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+
+  <footer>
+    S3 + CloudFront · API Gateway · Lambda · DynamoDB · Cognito · WAF · X-Ray
+  </footer>
+</body>
+</html>
